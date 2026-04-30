@@ -1,0 +1,146 @@
+:root {
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --text: #1f2933;
+  --muted: #52606d;
+  --border: #d9e2ec;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Times New Roman", Times, serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: #f4f6f8;
+}
+
+.todo-container {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.todo-card {
+  width: min(100%, 620px);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.todo-card h1 {
+  margin: 0 0 22px 0;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.task-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.task-form input:focus {
+  border-color: var(--primary);
+}
+
+.task-form button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-form button:hover {
+  background: #1d4ed8;
+}
+
+.error-message {
+  min-height: 24px;
+  margin: 10px 2px 6px;
+  color: var(--danger);
+}
+
+.counter {
+  margin: 6px 2px 16px;
+  color: var(--muted);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+
+.task-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.task-text {
+  margin: 0;
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  color: #6f7782;
+  text-decoration: line-through;
+}
+
+.delete-btn {
+  border: 1px solid #fecaca;
+  background: white;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 520px) {
+  .todo-card {
+    padding: 18px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+}
